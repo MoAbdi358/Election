@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doorashada - Results Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#613b00",
+                        "surface-tint": "#7bd0ff",
+                        "surface-container-high": "#252b2e",
+                        "primary-fixed-dim": "#7bd0ff",
+                        "surface-bright": "#343a3e",
+                        "on-error": "#690005",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#0f1418",
+                        "inverse-surface": "#dee3e8",
+                        "inverse-on-surface": "#2c3135",
+                        "on-secondary-fixed": "#2a1700",
+                        "secondary-container": "#ee9800",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-surface-variant": "#bdc8d1",
+                        "surface-container-highest": "#303539",
+                        "outline": "#87929a",
+                        "on-primary": "#00354a",
+                        "surface-container-lowest": "#0a0f12",
+                        "tertiary-container": "#f1a02b",
+                        "inverse-primary": "#00668a",
+                        "on-primary-fixed": "#001e2c",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "tertiary": "#ffc176",
+                        "on-tertiary": "#472a00",
+                        "secondary": "#ffb95f",
+                        "on-primary-container": "#004965",
+                        "on-primary-fixed-variant": "#004c69",
+                        "on-secondary": "#472a00",
+                        "background": "#0f1418",
+                        "surface-container": "#1b2024",
+                        "surface-variant": "#303539",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-secondary-container": "#5b3800",
+                        "primary-container": "#38bdf8",
+                        "primary": "#8ed5ff",
+                        "tertiary-fixed": "#ffddb8",
+                        "surface-container-low": "#171c20",
+                        "secondary-fixed": "#ffddb8",
+                        "primary-fixed": "#c4e7ff",
+                        "outline-variant": "#3e484f",
+                        "on-background": "#dee3e8",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#0f1418",
+                        "tertiary-fixed-dim": "#ffb960",
+                        "on-surface": "#dee3e8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "32px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "section-gap": "48px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Poppins"],
+                        "headline-md": ["Poppins"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Poppins"],
+                        "counter-xl": ["Poppins"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "counter-xl": ["64px", { "lineHeight": "1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Glassmorphism & Custom Glows */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+        }
+        
+        .glow-gold {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+            border-color: rgba(245, 158, 11, 0.5);
+        }
+        
+        .glow-blue {
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        /* Watermark Stars */
+        .watermark-star {
+            position: absolute;
+            color: rgba(56, 189, 248, 0.03);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md antialiased min-h-screen overflow-x-hidden selection:bg-primary/30 selection:text-primary">
+<!-- Ambient Background Watermarks -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+<span class="material-symbols-outlined icon-fill watermark-star" style="font-size: 400px; top: -10%; left: -5%; transform: rotate(15deg);">star</span>
+<span class="material-symbols-outlined icon-fill watermark-star" style="font-size: 600px; bottom: -20%; right: -10%; transform: rotate(-10deg);">star</span>
+<span class="material-symbols-outlined icon-fill watermark-star" style="font-size: 200px; top: 40%; left: 60%; transform: rotate(45deg);">star</span>
+</div>
+<div class="flex h-screen w-full relative z-10">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col py-6 bg-surface-container/90 backdrop-blur-lg border-r border-outline-variant/20 shadow-xl w-64 shrink-0 h-full z-40">
+<div class="px-gutter mb-8 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center glow-blue">
+<span class="material-symbols-outlined icon-fill text-on-primary-container">how_to_vote</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Doorashada</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Live Election Platform</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 flex-1">
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 hover:text-primary transition-colors duration-200 rounded-xl mx-2" href="#">
+<span class="material-symbols-outlined">how_to_vote</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Voting Station</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 bg-primary-container text-on-primary-container rounded-xl mx-2 shadow-[0_0_15px_rgba(56,189,248,0.2)]" href="#">
+<span class="material-symbols-outlined icon-fill">analytics</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Results Dashboard</span>
+</a>
+</div>
+<div class="px-gutter mt-auto">
+<div class="flex items-center gap-2 p-3 rounded-lg glass-panel">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">System Online</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col h-full overflow-y-auto relative">
+<!-- TopNavBar (Mobile / Header) -->
+<header class="md:hidden sticky top-0 w-full z-50 flex justify-between items-center px-container-margin h-20 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20 shadow-[0_0_20px_rgba(56,189,248,0.1)]">
+<div class="flex items-center gap-2 font-headline-md text-headline-md text-on-surface">
+<span class="material-symbols-outlined icon-fill text-primary">star</span>
+                    Doorashada
+                </div>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<main class="flex-1 p-container-margin md:p-section-gap max-w-7xl mx-auto w-full flex flex-col gap-section-gap pb-24">
+<!-- Main Counter & Live Badge -->
+<section class="flex flex-col items-center text-center animate-fade-up">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 mb-6 glow-blue">
+<div class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Live Updates</span>
+</div>
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-[0.2em] mb-2">Wadarta Codadka</h2>
+<div class="font-counter-xl text-counter-xl text-on-surface glow-blue bg-clip-text text-transparent bg-gradient-to-b from-white to-inverse-surface filter drop-shadow-lg" id="total-votes">
+                        0
+                    </div>
+</section>
+<!-- Hero Section: Candidate Comparison -->
+<section class="animate-fade-up delay-100 relative">
+<div class="flex flex-col md:flex-row gap-gutter relative z-10">
+<!-- Leading Candidate -->
+<div class="flex-1 glass-panel rounded-2xl p-gutter glow-gold relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-tertiary-container to-secondary"></div>
+<div class="flex justify-between items-start mb-6">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-tertiary-container/20 border border-tertiary-container/30">
+<span class="material-symbols-outlined text-tertiary-container text-[16px] icon-fill">star</span>
+<span class="font-label-sm text-label-sm text-tertiary-container uppercase">Leading</span>
+</div>
+<span class="font-headline-md text-headline-md text-tertiary-container">52.4%</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<div class="w-20 h-20 rounded-full border-2 border-tertiary-container p-1 overflow-hidden">
+<img class="w-full h-full object-cover rounded-full filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500" data-alt="A portrait of a confident Somali political candidate in a tailored dark suit, standing against a deep blue cinematic studio background. The lighting is dramatic, highlighting the contours of his face with subtle golden rim light to signify leadership and authority. The overall aesthetic is high-stakes, premium, and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmoOVR7hsni6Dh3ZU8pA_abjoyyehB0suH-aJjWg3d7VekcL_RSYVxXm2tusPubNhYRKaqpSSABUeKSirp0DlktcuRKXY2qZEqtGx8p_47px9fQSpfhN5yMgm98nUDclK7gaH74Y5_zMCBCO-6a9hcmb24j9P_u3Inu6g9csHy34w3TqOP0eHOflPwv7YlN7Hd7CB_lWbTnOqiBhMHQYBUGyJLFpPFDpnecV3p6d3o3oJnQCwH6kstt6QwhaPSXnVL2vDIxrPu"/>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Cali Maxamed</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Xisbiga Nabadda</p>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mt-2 count-element" data-target="652930">0</div>
+</div>
+</div>
+</div>
+<!-- VS Indicator (Desktop) -->
+<div class="hidden md:flex flex-col items-center justify-center shrink-0 w-16">
+<div class="w-px h-full bg-gradient-to-b from-transparent via-outline-variant/50 to-transparent"></div>
+<div class="w-12 h-12 rounded-full glass-panel flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+                                VS
+                            </div>
+</div>
+<!-- Trailing Candidate -->
+<div class="flex-1 glass-panel rounded-2xl p-gutter border-outline-variant/30 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-primary-container"></div>
+<div class="flex justify-between items-start mb-6">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface-variant/50 border border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Challenger</span>
+</div>
+<span class="font-headline-md text-headline-md text-primary">47.6%</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<div class="w-20 h-20 rounded-full border-2 border-primary/50 p-1 overflow-hidden">
+<img class="w-full h-full object-cover rounded-full filter grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500" data-alt="A portrait of a determined female Somali political leader wearing a professional hijab and dark blazer. The background is a sleek, dark election command center environment with subtle soft-focus data screens. Cool blue studio lighting emphasizes her focused expression, reflecting a high-tech, modern democratic setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDopaMuU1JiZ0FLPEFDNHTfbrWBSI8CRyFiYNL18ncFtwQjgIW6knwhxx217Gei8vAGYqkWHEC0TZxMPMrtGMnfbziHNgfNUe2gguB-QEegW7_vijJHyqOJLXs9IFoRxKhE6ei8yWzrmuJDXPEaqf3nu6lA33yCa7rXeCZQzHzJnK_sBHpDHU7K8hSuZaWtT17OL9GuibESJoF2maJ9ba8muihY9dNJpbkXnGK4pIcL-p61ZAN6_UGCsmsWZDCx6DBFGPdikfJs"/>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Faadumo Geedi</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Xisbiga Horumarinta</p>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mt-2 count-element" data-target="592960">0</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Macro Progress Bar -->
+<div class="mt-8 w-full h-4 rounded-full bg-surface-variant/50 overflow-hidden flex border border-outline-variant/20 shadow-inner">
+<div class="h-full bg-gradient-to-r from-tertiary to-tertiary-container relative" style="width: 52.4%;">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4yKSIvPjwvc3ZnPg==')] opacity-30"></div>
+</div>
+<div class="h-full bg-gradient-to-r from-primary-container to-primary relative" style="width: 47.6%;"></div>
+</div>
+</section>
+<!-- Live Regional Breakdown (State Tracker) -->
+<section class="animate-fade-up delay-200">
+<div class="flex items-center justify-between mb-6 border-b border-outline-variant/20 pb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">map</span>
+                            Regional Breakdown
+                        </h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest bg-surface-variant/30 px-3 py-1 rounded-md">6 States Reporting</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- State Card: Banadir -->
+<div class="glass-panel p-4 rounded-xl flex flex-col gap-4 border-t-2 border-t-primary hover:bg-surface-variant/20 transition-colors">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold">Banadir</h4>
+<p class="font-label-sm text-label-sm text-primary flex items-center gap-1 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Voting Active
+                                    </p>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface count-element" data-target="345000">0</span>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[75%] rounded-full"></div>
+</div>
+</div>
+<!-- State Card: Puntland -->
+<div class="glass-panel p-4 rounded-xl flex flex-col gap-4 border-t-2 border-t-tertiary-container hover:bg-surface-variant/20 transition-colors">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold">Puntland</h4>
+<p class="font-label-sm text-label-sm text-tertiary-container flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Closed
+                                    </p>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface count-element" data-target="210450">0</span>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container w-[100%] rounded-full"></div>
+</div>
+</div>
+<!-- State Card: Jubaland -->
+<div class="glass-panel p-4 rounded-xl flex flex-col gap-4 border-t-2 border-t-primary hover:bg-surface-variant/20 transition-colors">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold">Jubaland</h4>
+<p class="font-label-sm text-label-sm text-primary flex items-center gap-1 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Voting Active
+                                    </p>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface count-element" data-target="185200">0</span>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[45%] rounded-full"></div>
+</div>
+</div>
+<!-- State Card: Koonfur Galbeed -->
+<div class="glass-panel p-4 rounded-xl flex flex-col gap-4 border-t-2 border-t-outline-variant hover:bg-surface-variant/20 transition-colors opacity-70">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold">Koonfur Galbeed</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> Preparing
+                                    </p>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface-variant">--</span>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-outline-variant w-[0%] rounded-full"></div>
+</div>
+</div>
+<!-- State Card: Galmudug -->
+<div class="glass-panel p-4 rounded-xl flex flex-col gap-4 border-t-2 border-t-primary hover:bg-surface-variant/20 transition-colors">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold">Galmudug</h4>
+<p class="font-label-sm text-label-sm text-primary flex items-center gap-1 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Voting Active
+                                    </p>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface count-element" data-target="142000">0</span>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[60%] rounded-full"></div>
+</div>
+</div>
+<!-- State Card: Hirshabelle -->
+<div class="glass-panel p-4 rounded-xl flex flex-col gap-4 border-t-2 border-t-tertiary-container hover:bg-surface-variant/20 transition-colors">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-semibold">Hirshabelle</h4>
+<p class="font-label-sm text-label-sm text-tertiary-container flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Closed
+                                    </p>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface count-element" data-target="120500">0</span>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container w-[100%] rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (From JSON) -->
+<footer class="mt-auto w-full flex justify-between items-center px-container-margin h-12 bg-surface-dim/90 backdrop-blur-md border-t border-outline-variant/10 z-40 relative">
+<div class="text-on-surface font-bold font-label-sm text-label-sm uppercase tracking-widest">Systems Online | Connection Strength: High</div>
+<div class="flex gap-4">
+<a class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+</div>
+</footer>
+</div>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate Number Counters
+            const animateValue = (obj, start, end, duration) => {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    // Easing function for smoother slowdown
+                    const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                    const currentVal = Math.floor(easeOutQuart * (end - start) + start);
+                    obj.innerHTML = currentVal.toLocaleString();
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            };
+
+            // Main Total Votes Counter
+            const totalVotesEl = document.getElementById('total-votes');
+            setTimeout(() => {
+                animateValue(totalVotesEl, 0, 1245890, 2500);
+            }, 300);
+
+            // Other count elements
+            const countElements = document.querySelectorAll('.count-element');
+            countElements.forEach((el, index) => {
+                const target = parseInt(el.getAttribute('data-target'), 10);
+                setTimeout(() => {
+                    animateValue(el, 0, target, 2000);
+                }, 500 + (index * 100)); // Staggered start
+            });
+        });
+    </script>
+</body></html>
